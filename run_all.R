@@ -33,7 +33,7 @@ for (i in seq_along(steps)) {
   tryCatch(
     source(step$script),
     error = function(e) {
-      cat(sprintf("\n❌ ERROR in %s:\n   %s\n", step$script, e$message))
+      cat(sprintf("\n ERROR in %s:\n   %s\n", step$script, e$message))
       cat("   Fix the error above and re-run from this step.\n")
       stop(e)
     }
@@ -43,7 +43,7 @@ for (i in seq_along(steps)) {
 }
 
 total_time <- round(difftime(Sys.time(), start_time, units = "mins"), 1)
-cat(sprintf("\n🎉 Pipeline complete in %.1f minutes.\n", total_time))
+cat(sprintf("\n Pipeline complete in %.1f minutes.\n", total_time))
 cat("\nOutputs:\n")
 cat("   data/      — RDS objects (count matrix, dds, vsd)\n")
 cat("   results/   — CSV tables (DEGs, GO, KEGG)\n")
